@@ -1,0 +1,55 @@
+nextflow_pipeline {
+
+    name "CYP2D6 and HLA from reads"
+    script "../main.nf"
+    profile "test_cram"
+    tag "cram"
+
+    // Needs tests/fetch_cram_test_data.sh first: the read slices and the padded
+    // genome come from the public 1000 Genomes release, not from git.
+    test("HLA-B*15:02 is found and carbamazepine is ruled out") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            assert workflow.success
+
+            def outside = path("$outputDir/samples/HG00463/HG00463.outside_calls.tsv").readLines()
+
+            // GeT-RM consensus for HG00463 is *36+*10/*36+*10; PyPGx has to see both
+            // the tandem arrangement and the copy number to get there
+            assert outside.any { it.startsWith('CYP2D6\t') && it.contains('*36 + *10') }
+
+            // the reason this sample is in the test: reads supporting *15:02 sit on
+            // the HLA-B*15:02:01 decoy contig, not on chr6
+            assert outside.any { it.startsWith('HLA-B\t') && it.contains('*15:02') }
+
+            def genes = path("$outputDir/samples/HG00463/HG00463.genes.tsv").readLines()
+                .drop(1).collect { it.split('\t', -1) }
+                .collectEntries { [(it[0]): it] }
+            assert genes['CYP2D6'][4] == 'OUTSIDE'
+            assert genes['CYP2D6'][5] == 'called'
+            assert genes['CYP2D6'][2] == 'Intermediate Metabolizer'
+
+            // and the point of the whole exercise: CPIC says not to start it
+            def drugs = path("$outputDir/samples/HG00463/HG00463.drugs.tsv").readLines()
+            def carbamazepine = drugs.find { it.startsWith('carbamazepine\t') }
+            assert carbamazepine != null
+            assert carbamazepine.toLowerCase().contains('do not use')
+            assert carbamazepine.contains('\tok\t')
+
+            // CYP2D6 drugs stop being held back once the outside call arrives
+            assert drugs.any { it.startsWith('codeine\t') && it.contains('\tok\t') }
+
+            // how many reads came from where, so a change in the extraction shows up
+            def reads = path("$outputDir/samples/HG00463/hla/HG00463.hla_reads.tsv").readLines()
+                .drop(1).collectEntries { def f = it.split('\t'); [(f[0]): f[1].toInteger()] }
+            assert reads['hla_contigs_declared'] > 300
+            assert reads['mapped'] > 10000
+        }
+    }
+}

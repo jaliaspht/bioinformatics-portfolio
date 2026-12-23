@@ -1,0 +1,19 @@
+# fetched by tests/fetch_test_bundle.sh, too big for git
+tests/data/refs/pharmcat.jar
+tests/data/refs/preprocessor/
+
+# fetched by tests/fetch_cram_test_data.sh: read slices, the padded genome, the
+# IPD-IMGT/HLA allele sequences and the PyPGx resource bundle
+tests/data/cram/
+tests/data/refs/genome.fa.gz
+tests/data/refs/genome.fa.gz.fai
+tests/data/refs/genome.fa.gz.gzi
+tests/data/refs/hla_dna_seq.fa
+tests/data/refs/hla_regions.bed
+tests/data/refs/pypgx-bundle/
+
+work/
+.nextflow*
+results*/
+.nf-test/
+.nf-test.log

@@ -1,0 +1,7 @@
+sample	population	sex	why this one	GeT-RM consensus (relevant genes)
+NA18564	CHB	XX	CYP2C19 poor metaboliser, and a female for the G6PD rule	CYP2C19 *2/*3; NUDT15 *1/*3; CYP2D6 *2/*36+*10; TPMT *1/*1; CYP2C9 *1/*1
+HG00463	CHS	XY	carries HLA-B*15:02, the carbamazepine risk allele common in Southeast Asia	HLA-B*15:02 (1000 Genomes HLA panel); CYP2C19 *1/*2
+HG00276	FIN	XX	CYP2D6 *4/*5 needs copy number, TPMT *1/*16, UGT1A1 *28	CYP2D6 *4/*5; TPMT *1/*16; UGT1A1 *60/*28; SLCO1B1 *1/*15; CYP2C9 *1/*2
+
+# CRAM path (fetched by tests/fetch_cram_test_data.sh, not kept in git)
+HG00463	CHS	XY	read slices for CYP2D6, the VDR control, the two HLA windows and every HLA decoy contig	CYP2D6 *36+*10/*36+*10 (GeT-RM); HLA-A 02:07/11:01, HLA-B 15:02/46:01 (1000 Genomes HLA panel)

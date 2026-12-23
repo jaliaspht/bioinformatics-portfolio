@@ -1,0 +1,510 @@
+{
+ "ABCG2": {
+  "Decreased Function": {
+   "African American/Afro-Caribbean": 0.06730118,
+   "American": 0.32000002,
+   "Central/South Asian": 0.1690275,
+   "East Asian": 0.4255792,
+   "European": 0.18573408,
+   "Latino": 0.34808928,
+   "Near Eastern": 0.122071825,
+   "Oceanian": 0.32562497,
+   "Sub-Saharan African": 0.011623656
+  },
+  "Normal Function": {
+   "African American/Afro-Caribbean": 0.9314832,
+   "American": 0.64000005,
+   "Central/South Asian": 0.8222862,
+   "East Asian": 0.4801104,
+   "European": 0.8035329,
+   "Latino": 0.6015554,
+   "Near Eastern": 0.87366414,
+   "Oceanian": 0.63246274,
+   "Sub-Saharan African": 0.9883421
+  },
+  "Poor Function": {
+   "African American/Afro-Caribbean": 0.0012156549,
+   "American": 0.040000003,
+   "Central/South Asian": 0.00868624,
+   "East Asian": 0.09431041,
+   "European": 0.010732961,
+   "Latino": 0.05035536,
+   "Near Eastern": 0.00426409,
+   "Oceanian": 0.0419122,
+   "Sub-Saharan African": 3.4175762e-05
+  }
+ },
+ "CYP2B6": {
+  "Indeterminate": {
+   "African American/Afro-Caribbean": 0.031204166,
+   "Central/South Asian": 0.014973663,
+   "East Asian": 0.020025712,
+   "European": 0.06145065,
+   "Latino": 0.013596146,
+   "Near Eastern": 0.0,
+   "Oceanian": 0.0,
+   "Sub-Saharan African": 0.25210795
+  },
+  "Intermediate Metabolizer": {
+   "African American/Afro-Caribbean": 0.4660738,
+   "Central/South Asian": 0.36526063,
+   "East Asian": 0.32628936,
+   "European": 0.37952113,
+   "Latino": 0.42165288,
+   "Near Eastern": 0.459102,
+   "Oceanian": 0.46080005,
+   "Sub-Saharan African": 0.36808127
+  },
+  "Normal Metabolizer": {
+   "African American/Afro-Caribbean": 0.333572,
+   "Central/South Asian": 0.42183065,
+   "East Asian": 0.48562673,
+   "European": 0.42950228,
+   "Latino": 0.33582056,
+   "Near Eastern": 0.29052103,
+   "Oceanian": 0.12960002,
+   "Sub-Saharan African": 0.14307445
+  },
+  "Poor Metabolizer": {
+   "African American/Afro-Caribbean": 0.15714757,
+   "Central/South Asian": 0.059536003,
+   "East Asian": 0.0436291,
+   "European": 0.07428478,
+   "Latino": 0.09452413,
+   "Near Eastern": 0.127449,
+   "Oceanian": 0.4096,
+   "Sub-Saharan African": 0.23673655
+  },
+  "Rapid Metabolizer": {
+   "African American/Afro-Caribbean": 0.011896482,
+   "Central/South Asian": 0.12859802,
+   "East Asian": 0.11734093,
+   "European": 0.05357082,
+   "Latino": 0.1231214,
+   "Near Eastern": 0.112112,
+   "Oceanian": 0.0,
+   "Sub-Saharan African": 0.0
+  },
+  "Ultrarapid Metabolizer": {
+   "African American/Afro-Caribbean": 0.000106068765,
+   "Central/South Asian": 0.009801,
+   "East Asian": 0.007088209,
+   "European": 0.0016704409,
+   "Latino": 0.011284955,
+   "Near Eastern": 0.010816,
+   "Oceanian": 0.0,
+   "Sub-Saharan African": 0.0
+  }
+ },
+ "CYP2C19": {
+  "Indeterminate": {
+   "African American/Afro-Caribbean": 0.0022393465,
+   "American": 0.0,
+   "Central/South Asian": 0.0,
+   "East Asian": 0.0034064606,
+   "European": 0.0,
+   "Latino": 0.0,
+   "Near Eastern": 0.0,
+   "Oceanian": 0.0,
+   "Sub-Saharan African": 0.0
+  },
+  "Intermediate Metabolizer": {
+   "African American/Afro-Caribbean": 0.31398684,
+   "American": 0.21383229,
+   "Central/South Asian": 0.40806636,
+   "East Asian": 0.45928204,
+   "European": 0.26108757,
+   "Latino": 0.19035932,
+   "Near Eastern": 0.2354828,
+   "Oceanian": 0.36902928,
+   "Sub-Saharan African": 0.29945874
+  },
+  "Likely Intermediate Metabolizer": {
+   "African American/Afro-Caribbean": 0.027788177,
+   "American": 0.0,
+   "Central/South Asian": 0.0,
+   "East Asian": 0.00076989824,
+   "European": 0.0011160374,
+   "Latino": 0.003709162,
+   "Near Eastern": 0.0,
+   "Oceanian": 0.0,
+   "Sub-Saharan African": 0.042863965
+  },
+  "Likely Poor Metabolizer": {
+   "African American/Afro-Caribbean": 0.007090685,
+   "American": 0.0,
+   "Central/South Asian": 0.0,
+   "East Asian": 0.0004349198,
+   "European": 0.00020405183,
+   "Latino": 0.0004440685,
+   "Near Eastern": 0.0,
+   "Oceanian": 0.0,
+   "Sub-Saharan African": 0.010332189
+  },
+  "Normal Metabolizer": {
+   "African American/Afro-Caribbean": 0.32805592,
+   "American": 0.62755567,
+   "Central/South Asian": 0.29552925,
+   "East Asian": 0.38055435,
+   "European": 0.39611652,
+   "Latino": 0.5249766,
+   "Near Eastern": 0.45192146,
+   "Oceanian": 0.035006005,
+   "Sub-Saharan African": 0.36977687
+  },
+  "Poor Metabolizer": {
+   "African American/Afro-Caribbean": 0.040512204,
+   "American": 0.014819587,
+   "Central/South Asian": 0.08156806,
+   "East Asian": 0.12978691,
+   "European": 0.02387743,
+   "Latino": 0.011408395,
+   "Near Eastern": 0.018584846,
+   "Oceanian": 0.5713864,
+   "Sub-Saharan African": 0.036714304
+  },
+  "Rapid Metabolizer": {
+   "African American/Afro-Caribbean": 0.2373838,
+   "American": 0.13638271,
+   "Central/South Asian": 0.18567303,
+   "East Asian": 0.025343522,
+   "European": 0.2711846,
+   "Latino": 0.24136075,
+   "Near Eastern": 0.2573682,
+   "Oceanian": 0.021329276,
+   "Sub-Saharan African": 0.21080859
+  },
+  "Ultrarapid Metabolizer": {
+   "African American/Afro-Caribbean": 0.042943195,
+   "American": 0.0074097984,
+   "Central/South Asian": 0.029163336,
+   "East Asian": 0.00042194634,
+   "European": 0.04641379,
+   "Latino": 0.02774172,
+   "Near Eastern": 0.036642652,
+   "Oceanian": 0.003249,
+   "Sub-Saharan African": 0.030045323
+  }
+ },
+ "CYP2C9": {
+  "Indeterminate": {
+   "African American/Afro-Caribbean": 0.0,
+   "American": 0.0,
+   "Central/South Asian": 0.0037963898,
+   "East Asian": 0.0046076896,
+   "European": 0.00059991,
+   "Latino": 0.0009997501,
+   "Near Eastern": 0.0,
+   "Oceanian": 0.0,
+   "Sub-Saharan African": 0.0
+  },
+  "Intermediate Metabolizer": {
+   "African American/Afro-Caribbean": 0.049812526,
+   "American": 0.05818467,
+   "Central/South Asian": 0.18352722,
+   "East Asian": 0.098925985,
+   "European": 0.13767911,
+   "Latino": 0.08109343,
+   "Near Eastern": 0.1494271,
+   "Oceanian": 0.03061276,
+   "Sub-Saharan African": 0.049747862
+  },
+  "Normal Metabolizer": {
+   "African American/Afro-Caribbean": 0.75866354,
+   "American": 0.83149743,
+   "Central/South Asian": 0.5961676,
+   "East Asian": 0.8378542,
+   "European": 0.62845254,
+   "Latino": 0.74342215,
+   "Near Eastern": 0.61125296,
+   "Oceanian": 0.9122409,
+   "Sub-Saharan African": 0.73114437
+  },
+  "Poor Metabolizer": {
+   "African American/Afro-Caribbean": 0.004712071,
+   "American": 0.0034911723,
+   "Central/South Asian": 0.025517693,
+   "East Asian": 0.0030826868,
+   "European": 0.019907156,
+   "Latino": 0.007974847,
+   "Near Eastern": 0.022547128,
+   "Oceanian": 0.0009130932,
+   "Sub-Saharan African": 0.0049882242
+  }
+ },
+ "CYP2D6": {
+  "Indeterminate": {
+   "African American/Afro-Caribbean": 0.038868744,
+   "American": 0.02454997,
+   "Central/South Asian": 0.09993659,
+   "East Asian": 0.066782884,
+   "European": 0.03725156,
+   "Latino": 0.041558996,
+   "Near Eastern": 0.03744279,
+   "Oceanian": 0.087338224,
+   "Sub-Saharan African": 0.09009597
+  },
+  "Intermediate Metabolizer": {
+   "African American/Afro-Caribbean": 0.024385082,
+   "American": 0.0138169695,
+   "Central/South Asian": 0.060946763,
+   "East Asian": 0.08220821,
+   "European": 0.07070104,
+   "Latino": 0.03277562,
+   "Near Eastern": 0.06670452,
+   "Oceanian": 0.010012345,
+   "Sub-Saharan African": 0.027220901
+  },
+  "Normal Metabolizer": {
+   "African American/Afro-Caribbean": 0.07348749,
+   "American": 0.07351474,
+   "Central/South Asian": 0.23109229,
+   "East Asian": 0.3547828,
+   "European": 0.15507403,
+   "Latino": 0.11888533,
+   "Near Eastern": 0.22410923,
+   "Oceanian": 0.12359433,
+   "Sub-Saharan African": 0.073030114
+  },
+  "Poor Metabolizer": {
+   "African American/Afro-Caribbean": 0.023474354,
+   "American": 0.020160662,
+   "Central/South Asian": 0.023507897,
+   "East Asian": 0.008123729,
+   "European": 0.065024786,
+   "Latino": 0.0311798,
+   "Near Eastern": 0.021957064,
+   "Oceanian": 0.0031239481,
+   "Sub-Saharan African": 0.020398295
+  },
+  "Ultrarapid Metabolizer": {
+   "African American/Afro-Caribbean": 0.01435911,
+   "American": 0.0005345896,
+   "Central/South Asian": 6.554563e-05,
+   "East Asian": 0.00034846712,
+   "European": 0.0003203256,
+   "Latino": 0.0022434974,
+   "Near Eastern": 0.005864233,
+   "Oceanian": 0.00024761492,
+   "Sub-Saharan African": 0.015329994
+  }
+ },
+ "CYP3A5": {
+  "Indeterminate": {
+   "African American/Afro-Caribbean": 0.0,
+   "Central/South Asian": 0.0,
+   "East Asian": 0.0,
+   "European": 0.0,
+   "Latino": 0.0,
+   "Near Eastern": 0.0,
+   "Sub-Saharan African": 0.0
+  },
+  "Intermediate Metabolizer": {
+   "African American/Afro-Caribbean": 0.4955547,
+   "Central/South Asian": 0.43994826,
+   "East Asian": 0.37852672,
+   "European": 0.13722531,
+   "Latino": 0.28587034,
+   "Near Eastern": 0.21414419,
+   "Sub-Saharan African": 0.499152
+  },
+  "Normal Metabolizer": {
+   "African American/Afro-Caribbean": 0.20507748,
+   "Central/South Asian": 0.106746115,
+   "East Asian": 0.064288594,
+   "European": 0.005491413,
+   "Latino": 0.029857205,
+   "Near Eastern": 0.014869832,
+   "Sub-Saharan African": 0.22983262
+  },
+  "Poor Metabolizer": {
+   "African American/Afro-Caribbean": 0.2993679,
+   "Central/South Asian": 0.45330563,
+   "East Asian": 0.5571847,
+   "European": 0.85728335,
+   "Latino": 0.68427247,
+   "Near Eastern": 0.770986,
+   "Sub-Saharan African": 0.2710154
+  },
+  "Possible Intermediate Metabolizer": {
+   "African American/Afro-Caribbean": 0.0,
+   "Central/South Asian": 0.0,
+   "East Asian": 0.0,
+   "European": 0.0,
+   "Latino": 0.0,
+   "Near Eastern": 0.0,
+   "Sub-Saharan African": 0.0
+  }
+ },
+ "NAT2": {
+  "Indeterminate": {
+   "Central/South Asian": 0.00063,
+   "East Asian": 0.0,
+   "European": 0.00031,
+   "Latino": 0.00656,
+   "Sub-Saharan African": 0.0516
+  },
+  "Intermediate Metabolizer": {
+   "Central/South Asian": 0.34409999999999996,
+   "East Asian": 0.5049600000000001,
+   "European": 0.35087,
+   "Latino": 0.42782,
+   "Sub-Saharan African": 0.41168
+  },
+  "Poor Metabolizer": {
+   "Central/South Asian": 0.59796,
+   "East Asian": 0.22421,
+   "European": 0.59478,
+   "Latino": 0.46457,
+   "Sub-Saharan African": 0.44457
+  },
+  "Rapid Metabolizer": {
+   "Central/South Asian": 0.054189999999999995,
+   "East Asian": 0.26687,
+   "European": 0.0538,
+   "Latino": 0.09974,
+   "Sub-Saharan African": 0.09016
+  }
+ },
+ "NUDT15": {
+  "Indeterminate": {
+   "Central/South Asian": 0.0,
+   "East Asian": 0.0,
+   "European": 0.0,
+   "Latino": 0.0
+  },
+  "Intermediate Metabolizer": {
+   "Central/South Asian": 0.12932494,
+   "East Asian": 0.19375925,
+   "European": 0.013629507,
+   "Latino": 0.11914396
+  },
+  "Normal Metabolizer": {
+   "Central/South Asian": 0.8657786,
+   "East Asian": 0.79165995,
+   "European": 0.98632336,
+   "Latino": 0.8768086
+  },
+  "Poor Metabolizer": {
+   "Central/South Asian": 0.004896416,
+   "East Asian": 0.014580801,
+   "European": 4.7192545e-05,
+   "Latino": 0.0040474297
+  },
+  "Possible Intermediate Metabolizer": {
+   "Central/South Asian": 0.0,
+   "East Asian": 0.0,
+   "European": 0.0,
+   "Latino": 0.0
+  }
+ },
+ "SLCO1B1": {
+  "Decreased Function": {
+   "African American/Afro-Caribbean": 0.0198,
+   "American": 0.3648,
+   "Central/South Asian": 0.12971397,
+   "East Asian": 0.21842287,
+   "European": 0.28296122,
+   "Near Eastern": 0.32000002,
+   "Oceanian": 0.0,
+   "Sub-Saharan African": 0.054308295
+  },
+  "Increased Function": {
+   "African American/Afro-Caribbean": 0.0,
+   "American": 0.0,
+   "Central/South Asian": 0.0,
+   "East Asian": 0.0,
+   "European": 0.029916462,
+   "Near Eastern": 0.0,
+   "Oceanian": 0.0,
+   "Sub-Saharan African": 0.0
+  },
+  "Indeterminate": {
+   "African American/Afro-Caribbean": 0.0,
+   "American": 0.0,
+   "Central/South Asian": 0.0005580649,
+   "East Asian": 0.007855513,
+   "European": 0.001279436,
+   "Near Eastern": 0.0,
+   "Oceanian": 0.0,
+   "Sub-Saharan African": 0.0
+  },
+  "Normal Function": {
+   "African American/Afro-Caribbean": 0.98010004,
+   "American": 0.5776,
+   "Central/South Asian": 0.8648222,
+   "East Asian": 0.75683165,
+   "European": 0.6564144,
+   "Near Eastern": 0.64000005,
+   "Oceanian": 1.0,
+   "Sub-Saharan African": 0.94491136
+  },
+  "Poor Function": {
+   "African American/Afro-Caribbean": 0.0001,
+   "American": 0.0576,
+   "Central/South Asian": 0.004863923,
+   "East Asian": 0.015759302,
+   "European": 0.02916489,
+   "Near Eastern": 0.040000003,
+   "Oceanian": 0.0,
+   "Sub-Saharan African": 0.0007803353
+  },
+  "Possible Decreased Function": {
+   "African American/Afro-Caribbean": 0.0,
+   "American": 0.0,
+   "Central/South Asian": 4.18451e-05,
+   "East Asian": 0.0011306308,
+   "European": 0.00026362084,
+   "Near Eastern": 0.0,
+   "Oceanian": 0.0,
+   "Sub-Saharan African": 0.0
+  }
+ },
+ "TPMT": {
+  "Indeterminate": {
+   "African American/Afro-Caribbean": 0.06207684,
+   "Central/South Asian": 0.0,
+   "East Asian": 0.000104039,
+   "European": 0.0013079308,
+   "Latino": 0.0032013063,
+   "Near Eastern": 0.0,
+   "Sub-Saharan African": 0.0
+  },
+  "Intermediate Metabolizer": {
+   "African American/Afro-Caribbean": 0.069424435,
+   "Central/South Asian": 0.036385097,
+   "East Asian": 0.039815668,
+   "European": 0.087302946,
+   "Latino": 0.10138224,
+   "Near Eastern": 0.06641302,
+   "Sub-Saharan African": 0.10365061
+  },
+  "Normal Metabolizer": {
+   "African American/Afro-Caribbean": 0.8646596,
+   "Central/South Asian": 0.96327126,
+   "East Asian": 0.9596651,
+   "European": 0.90923065,
+   "Latino": 0.8923553,
+   "Near Eastern": 0.93240434,
+   "Sub-Saharan African": 0.8933782
+  },
+  "Poor Metabolizer": {
+   "African American/Afro-Caribbean": 0.0013917874,
+   "Central/South Asian": 0.0003435882,
+   "East Asian": 0.00041297937,
+   "European": 0.0020956735,
+   "Latino": 0.0028794738,
+   "Near Eastern": 0.0011826118,
+   "Sub-Saharan African": 0.002971174
+  },
+  "Possible Intermediate Metabolizer": {
+   "African American/Afro-Caribbean": 0.0024473174,
+   "Central/South Asian": 0.0,
+   "East Asian": 2.1581852e-06,
+   "European": 6.2770196e-05,
+   "Latino": 0.00018168772,
+   "Near Eastern": 0.0,
+   "Sub-Saharan African": 0.0
+  }
+ }
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pharmacogenomics report: {{ s.sample }}</title>
+<style>{{ css }}</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <div class="eyebrow">Pharmacogenomics report</div>
+    <h1>CPIC prescribing guidance</h1>
+  </div>
+  <div class="ruo">Research use only. Not a clinical report.</div>
+</header>
+
+<table class="meta">
+  <tr>
+    <th>Sample</th><td>{{ s.sample }}</td>
+    <th>Reported sex</th><td>{{ s.sex }}</td>
+  </tr>
+  <tr>
+    <th>Generated</th><td>{{ s.generated }}</td>
+    <th>Guideline source</th><td>CPIC only</td>
+  </tr>
+  <tr>
+    <th>PharmCAT</th><td>{{ s.pharmcat_version }} (allele definitions {{ s.cpic_data_version }})</td>
+    <th>Pipeline</th><td>pgx-cpic {{ pipeline_version }}</td>
+  </tr>
+  <tr>
+    <th>Missing positions</th>
+    <td colspan="3">
+      {% if s.missing_calls_mode == 'callable' %}
+        taken as reference inside the sample's callable regions, left as no-calls outside them
+      {% elif s.missing_calls_mode == 'all' %}
+        <strong>every absent position was assumed to be reference</strong>, which can turn an
+        untested position into a confident <span class="mono">*1</span>
+      {% else %}
+        left as no-calls; nothing was assumed to be reference
+      {% endif %}
+    </td>
+  </tr>
+</table>
+
+<h2>What came out of this</h2>
+
+{% if actionable %}
+<div class="result positive">
+  <div class="big">{{ actionable | length }} gene{{ 's' if actionable | length != 1 }} with a
+    phenotype that changes prescribing</div>
+  <div>
+    {% for g in actionable %}
+      <span class="gene">{{ g.gene }}</span> {{ g.diplotype_str }} &mdash; {{ g.phenotype_str }}{{ '; ' if not loop.last }}
+    {% endfor %}
+  </div>
+</div>
+{% else %}
+<div class="result negative">
+  <div class="big">No gene came back with a phenotype that changes prescribing</div>
+  <div>Everything called here was normal function, or could not be called well enough to act on.</div>
+</div>
+{% endif %}
+
+{% if drugs_to_act %}
+<p>{{ drugs_to_act | length }} drug recommendation{{ 's' if drugs_to_act | length != 1 }}
+   follow{{ '' if drugs_to_act | length != 1 else 's' }} from those genes. They are listed in full below.</p>
+{% endif %}
+{% if unanswered %}
+<p>{{ unanswered | length }} gene{{ 's' if unanswered | length != 1 }} could not be answered from
+   this input: {% for g in unanswered %}<span class="gene">{{ g.gene }}</span>{{ ', ' if not loop.last }}{% endfor %}.
+   Their drugs are listed separately so nobody reads silence as a normal result.</p>
+{% endif %}
+
+<h2>Genes</h2>
+
+<table class="plain">
+  <thead>
+    <tr>
+      <th style="width:12%">Gene</th>
+      <th style="width:17%">Diplotype</th>
+      <th style="width:21%">Phenotype</th>
+      <th style="width:11%">Call</th>
+      <th style="width:39%">What the call rests on</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for g in s.genes %}
+    <tr>
+      <td class="gene">{{ g.gene }}</td>
+      <td class="mono">{{ g.diplotype_str }}</td>
+      <td class="pheno">{{ g.phenotype_str }}{% if g.score_str %}<br><span class="small">activity score {{ g.score_str }}</span>{% endif %}</td>
+      <td><span class="tag {{ g.call_quality }}">{{ g.quality_label }}</span></td>
+      <td class="small">
+        {{ g.coverage }}{% if g.call_source == 'OUTSIDE_CALL' %}; from an outside caller{% endif %}; {{ g.phasing }}.
+        {% if g.quality_note %}<br>{{ g.quality_note }}.{% endif %}
+        {% if g.freq_str %}<br>This phenotype runs at {{ g.freq_str }}.{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>Drug recommendations</h2>
+
+{% if drugs_to_act %}
+{% for d in drugs_to_act %}
+<div class="card">
+  <div class="card-head">
+    <div><strong>{{ d.drug }}</strong>
+      {% for g in d.genes %}<span class="gene mono">{{ g }}</span>{% endfor %}
+    </div>
+    <div class="strength">{{ d.classification }} recommendation</div>
+  </div>
+  <div class="card-body">
+    <div class="small">{{ d.implication_str }}</div>
+    <div class="rec">{{ d.recommendation }}</div>
+    {% if d.evidence_label %}<div class="small">{{ d.evidence_label }}.</div>{% endif %}
+    {% if d.url %}<div class="small"><a href="{{ d.url }}">{{ d.url }}</a></div>{% endif %}
+  </div>
+</div>
+{% endfor %}
+{% else %}
+<p>Nothing to change. Every gene that was called came back normal function, so the
+   label dose applies for all {{ s.drugs | length }} drug&ndash;gene pairs CPIC covers here.</p>
+{% endif %}
+
+{% if drugs_held %}
+<h2>Drugs this report cannot answer</h2>
+<p class="lead">These pairs depend on a gene that was not called, or was called from too few
+   positions to trust. They are not negative results.</p>
+<table class="plain">
+  <thead><tr><th style="width:22%">Drug</th><th style="width:18%">Gene</th><th>Why</th></tr></thead>
+  <tbody>
+  {% for d in drugs_held %}
+    <tr>
+      <td>{{ d.drug }}</td>
+      <td class="gene">{{ d.genes | join(', ') }}</td>
+      <td class="small">
+        {# one reason per gene behind the pair, kept apart so two reasons do not run together #}
+        {% set reasons = [] %}
+        {% for g in d.genes %}
+          {% for gene in s.genes if gene.gene == g and gene.call_quality != 'called' %}
+            {% set _ = reasons.append(g ~ ': ' ~ (gene.quality_note or gene.quality_label)) %}
+          {% endfor %}
+        {% endfor %}
+        {{ reasons | join('; ') }}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>How this was produced</h2>
+<ol class="method">
+  <li>The input VCF was cut down to the {{ s.genes | length }} genes PharmCAT knows, normalised
+      against GRCh38 and run through PharmCAT's own VCF preprocessor, which puts every
+      allele-defining position in the file, variant or not.</li>
+  <li>Positions the VCF never mentioned were
+      {% if s.missing_calls_mode == 'callable' %}filled with 0/0 only where the sample's callable
+      regions say the sequencing looked{% elif s.missing_calls_mode == 'all' %}all filled with
+      0/0{% else %}left as no-calls{% endif %}. A filled indel is a weaker claim than a filled SNV,
+      because consecutive reference bases do not rule out a small insertion or deletion, so the
+      gene table counts them separately.</li>
+  <li>PharmCAT {{ s.pharmcat_version }} matched the named alleles, assigned phenotypes and pulled
+      the CPIC recommendations.</li>
+  <li>A gene whose missing positions passed {{ (s.max_missing_frac * 100) | round | int }}% of its
+      definition is marked partly tested, and its drugs move to the section above rather than
+      being printed as normal.</li>
+  <li>Phenotype frequencies come from CPIC's own tables, grouped the way Huddart et al. 2019
+      group populations.</li>
+</ol>
+
+<h2>What this does not tell you</h2>
+<ul class="limits">
+  <li>CYP2D6 needs copy number and hybrid-gene detection, which a VCF cannot give. It is called
+      here only when a CRAM was supplied.</li>
+  <li>HLA-A and HLA-B are typed from reads, not from the VCF, for the same reason: the region is
+      too polymorphic for a linear reference to represent.</li>
+  <li>An unphased sample that is heterozygous at several defining positions can fit more than one
+      diplotype. Where that happened the gene is marked ambiguous and every candidate is printed.</li>
+  <li>CPIC's biogeographic groups are broad, and none of them is Southeast Asia. East Asian and
+      Central/South Asian are the nearest reference points, not a match.</li>
+  <li>Drug response depends on dose, interactions, liver and kidney function and much else.
+      A phenotype is one input to a prescribing decision, not the decision.</li>
+</ul>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>Sangkuhl K, et al. Pharmacogenomics Clinical Annotation Tool (PharmCAT).
+      Clin Pharmacol Ther. 2020;107(1):203&ndash;210. doi:10.1002/cpt.1568</li>
+  <li>Li B, et al. How to run the Pharmacogenomics Clinical Annotation Tool (PharmCAT).
+      Clin Pharmacol Ther. 2023;113(5):1036&ndash;1047. doi:10.1002/cpt.2790</li>
+  <li>Huddart R, et al. Standardized biogeographic grouping system for annotating populations in
+      pharmacogenetic research. Clin Pharmacol Ther. 2019;105(5):1256&ndash;1262. doi:10.1002/cpt.1322</li>
+  <li>CPIC guideline pages linked next to each recommendation above.</li>
+</ol>
+
+<p class="small">This report was produced by a portfolio pipeline for demonstration. It is not a
+clinical test, has not been validated for diagnostic use, and must not be used to make
+prescribing decisions.</p>
+
+</body>
+</html>

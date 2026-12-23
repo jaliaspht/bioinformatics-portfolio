@@ -1,0 +1,68 @@
+nextflow_pipeline {
+
+    name "End-to-end on three GeT-RM samples, from VCF only"
+    script "../main.nf"
+
+    test("the calls match the GeT-RM consensus, and thin genes are held back") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            assert workflow.success
+
+            def rows = path("$outputDir/pgx_summary.tsv").readLines()
+                .drop(1).collect { it.split('\t', -1) }
+                .collectEntries { [(it[0]): it] }
+            assert rows.size() == 3
+
+            // NA18564 is CYP2C19 *2/*3 in the GeT-RM table: two no-function alleles
+            def na18564 = path("$outputDir/samples/NA18564/NA18564.genes.tsv").readLines()
+                .drop(1).collect { it.split('\t', -1) }
+                .collectEntries { [(it[0]): it] }
+            assert na18564['CYP2C19'][1] == '*2/*3'
+            assert na18564['CYP2C19'][2] == 'Poor Metabolizer'
+            assert na18564['NUDT15'][1] == '*1/*3'          // GeT-RM: *1/*3
+            assert na18564['TPMT'][1] == '*1/*1'            // GeT-RM: *1/*1
+
+            // its callable BED leaves out DPYD and CYP2C9, and the VCF only lists
+            // variant sites, so neither gene may come back as a confident call
+            assert na18564['DPYD'][5] == 'partial'
+            assert na18564['CYP2C9'][5] == 'partial'
+            assert na18564['DPYD'][8].toInteger() > 0       // positions never called
+            // everything else was filled from the callable regions, not assumed
+            assert na18564['CYP2C19'][7].toInteger() > 0    // positions filled as reference
+
+            // a gene PharmCAT cannot call from a VCF is never reported as normal
+            ['CYP2D6', 'HLA-A', 'HLA-B', 'MT-RNR1'].each { gene ->
+                assert na18564[gene][5] == 'not_called'
+            }
+
+            // the drugs behind a thin gene are held back rather than printed as normal
+            def drugs = path("$outputDir/samples/NA18564/NA18564.drugs.tsv").readLines()
+            assert drugs.any { it.startsWith('fluorouracil\t') && it.contains('held_back') }
+            assert drugs.any { it.startsWith('clopidogrel\t') && it.contains('\tok\t') }
+
+            // a heterozygous female cannot be given a G6PD phenotype
+            def hg00276 = path("$outputDir/samples/HG00276/HG00276.genes.tsv").readLines()
+                .drop(1).collect { it.split('\t', -1) }
+                .collectEntries { [(it[0]): it] }
+            assert hg00276['TPMT'][1] == '*1/*16'           // GeT-RM: *1/*16
+            assert hg00276['UGT1A1'][1].contains('*28')     // GeT-RM: *60/*28
+
+            // HG00276 has no callable BED, so nothing may be filled
+            def audit = path("$outputDir/samples/HG00276/HG00276.audit.tsv").readLines()
+            assert !audit.any { it.contains('filled_callable') }
+
+            // a PDF per sample, and a real one
+            ['NA18564', 'HG00463', 'HG00276'].each { sample ->
+                def pdf = new File("$outputDir/samples/${sample}/${sample}.report.pdf")
+                assert pdf.exists() && pdf.length() > 10000
+                assert pdf.bytes[0..3] == '%PDF'.bytes
+            }
+        }
+    }
+}

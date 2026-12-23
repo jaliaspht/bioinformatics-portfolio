@@ -1,0 +1,77 @@
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-left {
+    content: "Pharmacogenomics report \00B7  research use only";
+    font: 7.5pt "DejaVu Sans", sans-serif; color: #888;
+  }
+  @bottom-right {
+    content: "page " counter(page) " of " counter(pages);
+    font: 7.5pt "DejaVu Sans", sans-serif; color: #888;
+  }
+}
+
+:root {
+  --ink: #1d2430;
+  --muted: #5b6472;
+  --line: #d9dde3;
+  --accent: #1b6f8a;
+  --act: #b4541a;
+  --act-bg: #fdf3ec;
+  --calm-bg: #f1f5f4;
+  --warn: #8a6d00;
+  --warn-bg: #fbf6e3;
+}
+
+html { font-family: "DejaVu Sans", "Liberation Sans", sans-serif; font-size: 8.6pt; line-height: 1.4; color: var(--ink); }
+body { margin: 0; }
+a { color: var(--accent); text-decoration: none; }
+
+.top { display: flex; justify-content: space-between; align-items: flex-end;
+       border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 10px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 7.5pt; color: var(--muted); }
+h1 { font-size: 17pt; margin: 2px 0 0; font-weight: 700; }
+.ruo { font-size: 7.5pt; color: var(--act); border: 1px solid var(--act); padding: 3px 6px; border-radius: 3px; }
+
+h2 { font-size: 11pt; margin: 18px 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--line);
+     page-break-after: avoid; }
+p { margin: 4px 0; }
+.lead { color: var(--muted); }
+.small { font-size: 7.8pt; color: var(--muted); }
+.mono { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 3px 5px; }
+tr { page-break-inside: avoid; }
+thead { display: table-header-group; }
+
+table.meta { margin-bottom: 10px; }
+table.meta th { width: 17%; color: var(--muted); font-weight: normal; }
+table.meta td { width: 33%; }
+
+.result { padding: 9px 12px; border-radius: 4px; margin: 8px 0 4px; page-break-inside: avoid; }
+.result.positive { background: var(--act-bg); border-left: 4px solid var(--act); }
+.result.negative { background: var(--calm-bg); border-left: 4px solid var(--accent); }
+.result .big { font-size: 13pt; font-weight: 700; margin-bottom: 3px; }
+
+table.plain thead th { border-bottom: 1.5px solid var(--ink); font-size: 8pt; }
+table.plain td { border-bottom: 1px solid var(--line); }
+td.gene, .gene { font-weight: 700; font-style: italic; }
+td.pheno { font-weight: 600; }
+
+.tag { font-size: 7.2pt; padding: 1px 5px; border-radius: 8px; white-space: nowrap; }
+.tag.called { background: var(--calm-bg); color: var(--accent); }
+.tag.partial, .tag.ambiguous { background: var(--warn-bg); color: var(--warn); }
+.tag.not_called { background: #efefef; color: var(--muted); }
+
+.card { border: 1px solid var(--line); border-radius: 4px; margin: 8px 0; page-break-inside: avoid; }
+.card-head { background: #f6f7f9; padding: 5px 8px; border-bottom: 1px solid var(--line);
+             display: flex; justify-content: space-between; }
+.card-body { padding: 5px 8px; }
+.card-body .rec { margin-top: 3px; }
+.strength { font-size: 7.5pt; color: var(--muted); }
+.held { margin: 0 8px 6px; padding: 4px 6px; background: var(--warn-bg); color: var(--warn);
+        font-size: 8pt; border-radius: 3px; }
+
+ol.method li, ul.limits li { margin-bottom: 3px; }
+ol.refs { font-size: 7.8pt; color: var(--muted); }

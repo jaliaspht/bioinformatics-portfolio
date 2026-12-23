@@ -1,0 +1,77 @@
+name: pgx-cpic
+
+on:
+  push:
+    branches: [main]
+    paths: ['clinical-variant/pgx-cpic/**', '.github/workflows/pgx-cpic.yml']
+  pull_request:
+    paths: ['clinical-variant/pgx-cpic/**', '.github/workflows/pgx-cpic.yml']
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: clinical-variant/pgx-cpic
+
+env:
+  TOOLS_IMAGE: ghcr.io/jaliaspht/pgx-tools:0.1.0
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pytest pysam
+      - run: pytest -q tests/python
+
+  pipeline:
+    runs-on: ubuntu-latest
+    needs: unit
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      # Built from containers/pgx-tools in this commit, so the test always runs
+      # against the Dockerfile being reviewed. On main it is pushed as well.
+      - name: Build tools image
+        run: docker build -t "$TOOLS_IMAGE" containers/pgx-tools
+      - name: Push tools image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$TOOLS_IMAGE"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: nf-core/setup-nextflow@v2
+        with:
+          version: 'latest-stable'
+      - uses: nf-core/setup-nf-test@v1
+        with:
+          version: '0.9.5'
+
+      # 32 MB jar plus the preprocessor; too big for git, same script developers run
+      - name: Fetch the PharmCAT release
+        run: tests/fetch_test_bundle.sh
+
+      # tests/cram.nf.test is left out on purpose: it needs read slices fetched from
+      # the 1000 Genomes mirror, which is too much to pull on every push
+      - name: Run nf-test (test profile, Docker)
+        run: nf-test test tests/main.nf.test --profile +docker --verbose
+
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pgx-test-reports
+          path: |
+            clinical-variant/pgx-cpic/.nf-test/tests/*/output/samples/*/*.report.pdf
+            clinical-variant/pgx-cpic/.nf-test/tests/*/output/samples/*/*.genes.tsv
+            clinical-variant/pgx-cpic/.nf-test/tests/*/output/pgx_summary.tsv
+          if-no-files-found: ignore

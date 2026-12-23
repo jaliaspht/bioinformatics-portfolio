@@ -1,0 +1,2 @@
+sample,vcf,sex,callable_bed,cram
+HG00463,${projectDir}/tests/data/HG00463.pgx.vcf.gz,XY,${projectDir}/tests/data/HG00463.callable.bed,${projectDir}/tests/data/cram/HG00463.pgx.bam

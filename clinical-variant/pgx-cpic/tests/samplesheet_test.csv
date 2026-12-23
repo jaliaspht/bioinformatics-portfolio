@@ -1,0 +1,4 @@
+sample,vcf,sex,callable_bed
+NA18564,${projectDir}/tests/data/NA18564.pgx.vcf.gz,XX,${projectDir}/tests/data/NA18564.callable.bed
+HG00463,${projectDir}/tests/data/HG00463.pgx.vcf.gz,XY,${projectDir}/tests/data/HG00463.callable.bed
+HG00276,${projectDir}/tests/data/HG00276.pgx.vcf.gz,XX,
