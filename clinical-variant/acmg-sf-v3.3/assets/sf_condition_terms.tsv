@@ -1,0 +1,85 @@
+gene	include	exclude
+APC	adenomatous polyposis|\bfap\b|gardner syndrome|apc-associated polyposis|polyposis coli|desmoid	
+RET	multiple endocrine neoplasia,? type 2|multiple endocrine neoplasia,? type ii|\bmen ?2[ab]?\b|medullary thyroid|pheochromocytoma	hirschsprung
+BRCA1	breast|ovarian|\bhboc\b	fanconi
+BRCA2	breast|ovarian|\bhboc\b	fanconi
+PALB2	breast|ovarian|\bhboc\b	fanconi
+SDHD	paraganglioma|pheochromocytoma|\bpgl\b	mitochondrial complex ii deficiency
+SDHAF2	paraganglioma|pheochromocytoma|\bpgl\b	mitochondrial complex ii deficiency
+SDHC	paraganglioma|pheochromocytoma|\bpgl\b	mitochondrial complex ii deficiency
+SDHB	paraganglioma|pheochromocytoma|\bpgl\b	mitochondrial complex ii deficiency
+MAX	paraganglioma|pheochromocytoma|\bpgl\b	
+TMEM127	paraganglioma|pheochromocytoma|\bpgl\b	
+BMPR1A	juvenile polyposis|mixed (hereditary )?polyposis|hereditary mixed polyposis	
+SMAD4	juvenile polyposis|hemorrhagic telangiectasia|telangiectasia, hereditary hemorrhagic|\bhht\b	myhre
+TP53	li-fraumeni|li fraumeni|\blfs\b	
+MLH1	lynch|non-?polyposis|\bhnpcc\b|muir-torre	constitutional mismatch repair|\bcmmrd\b|mismatch repair cancer syndrome
+MSH2	lynch|non-?polyposis|\bhnpcc\b|muir-torre	constitutional mismatch repair|\bcmmrd\b|mismatch repair cancer syndrome
+MSH6	lynch|non-?polyposis|\bhnpcc\b|muir-torre	constitutional mismatch repair|\bcmmrd\b|mismatch repair cancer syndrome
+PMS2	lynch|non-?polyposis|\bhnpcc\b|muir-torre	constitutional mismatch repair|\bcmmrd\b|mismatch repair cancer syndrome
+MEN1	multiple endocrine neoplasia,? type 1|multiple endocrine neoplasia,? type i\b|\bmen ?1\b	
+MUTYH	mutyh-associated polyposis|\bmap\b|adenomatous polyposis|polyposis	
+NF2	neurofibromatosis,? type 2|neurofibromatosis 2|neurofibromatosis type ii|nf2-related|schwannomatosis|vestibular schwannoma	smarcb1|lztr1
+STK11	peutz-jeghers	
+PTEN	pten hamartoma|hamartoma tumor|cowden|bannayan|macrocephaly.{0,30}autism|\bphts\b	
+RB1	retinoblastoma	
+TSC1	tuberous sclerosis	
+TSC2	tuberous sclerosis|lymphangio(leio)?myomatosis	
+VHL	von hippel|\bvhl syndrome	erythrocytosis|polycythemia
+WT1	wilms|nephroblastoma	
+FBN1	marfan|aortic aneurysm|aortic dissection|thoracic aort|\btaad\b|loeys	lipodystrophy|progeroid|weill-marchesani|geleophysic|acromicric|stiff skin
+TGFBR1	loeys-dietz|aortic aneurysm|aortic dissection|thoracic aort|\btaad\b	
+TGFBR2	loeys-dietz|aortic aneurysm|aortic dissection|thoracic aort|\btaad\b	
+SMAD3	loeys-dietz|aortic aneurysm|aortic dissection|thoracic aort|\btaad\b|aneurysm-osteoarthritis	
+ACTA2	aortic aneurysm|aortic dissection|thoracic aort|\btaad\b|multisystemic smooth muscle	
+MYH11	aortic aneurysm|aortic dissection|thoracic aort|\btaad\b|patent ductus	visceral myopathy|megacystis
+PKP2	arrhythmogenic|\barvc\b|\barvd\b|right ventricular (dysplasia|cardiomyopathy)	
+DSP	arrhythmogenic|\barvc\b|\barvd\b|right ventricular (dysplasia|cardiomyopathy)|dilated cardiomyopathy|cardiomyopathy,? dilated	carvajal|skin fragility|keratoderma|woolly hair|epidermolysis
+DSC2	arrhythmogenic|\barvc\b|\barvd\b|right ventricular (dysplasia|cardiomyopathy)	keratoderma|woolly hair
+TMEM43	arrhythmogenic|\barvc\b|\barvd\b|right ventricular (dysplasia|cardiomyopathy)	
+DSG2	arrhythmogenic|\barvc\b|\barvd\b|right ventricular (dysplasia|cardiomyopathy)	
+RYR2	catecholaminergic|\bcpvt\b|polymorphic ventricular tachycardia	
+CASQ2	catecholaminergic|\bcpvt\b|polymorphic ventricular tachycardia	
+TRDN	catecholaminergic|\bcpvt\b|polymorphic ventricular tachycardia|long qt|\blqts?\b|triadin knockout	
+TNNT2	dilated cardiomyopathy|cardiomyopathy,? dilated|hypertrophic cardiomyopathy|cardiomyopathy,? (familial )?hypertrophic|\b[hd]cm\b	
+LMNA	cardiomyopathy|arrhythmogenic|conduction|atrial fibrillation|sick sinus|heart block|cardiac|emery-dreifuss	progeria|lipodystrophy|charcot|mandibuloacral|restrictive dermopathy
+FLNC	dilated cardiomyopathy|cardiomyopathy,? dilated|hypertrophic cardiomyopathy|cardiomyopathy,? (familial )?hypertrophic|arrhythmogenic|\b[hd]cm\b	
+TTN	dilated cardiomyopathy|cardiomyopathy,? dilated|\bdcm\b	limb.girdle|\blgmd|tibial muscular dystrophy|\bmyopathy|titinopathy|salih|early respiratory failure|\budd\b
+BAG3	dilated cardiomyopathy|cardiomyopathy,? dilated|\bdcm\b	myofibrillar myopathy|muscular dystrophy
+DES	dilated cardiomyopathy|cardiomyopathy,? dilated|\bdcm\b	
+RBM20	dilated cardiomyopathy|cardiomyopathy,? dilated|\bdcm\b	
+TNNC1	dilated cardiomyopathy|cardiomyopathy,? dilated|\bdcm\b	
+PLN	dilated cardiomyopathy|cardiomyopathy,? dilated|hypertrophic cardiomyopathy|cardiomyopathy,? (familial )?hypertrophic|arrhythmogenic|\barvc\b|\b[hd]cm\b	
+COL3A1	ehlers-danlos.{0,40}vascular|vascular ehlers|ehlers-danlos syndrome,? type (4|iv)\b|\bveds\b	polymicrogyria
+LDLR	hypercholesterol|\bfh\b|hyperlipoproteinemia,? type (2|ii)a?\b|type iia hyperlipoproteinemia	
+APOB	hypercholesterol|\bfh\b|hyperlipoproteinemia,? type (2|ii)a?\b|type iia hyperlipoproteinemia|familial defective apo	hypobetalipoproteinemia|abetalipoproteinemia|quantitative trait
+PCSK9	hypercholesterol|\bfh\b|hyperlipoproteinemia,? type (2|ii)a?\b|type iia hyperlipoproteinemia	hypobetalipoproteinemia|quantitative trait|low density lipoprotein cholesterol level
+MYH7	hypertrophic cardiomyopathy|cardiomyopathy,? (familial )?hypertrophic|dilated cardiomyopathy|cardiomyopathy,? dilated|\b[hd]cm\b	\bmyopathy|laing|scapuloperoneal|myosin storage
+MYBPC3	hypertrophic cardiomyopathy|cardiomyopathy,? (familial )?hypertrophic|\bhcm\b	
+TNNI3	hypertrophic cardiomyopathy|cardiomyopathy,? (familial )?hypertrophic|\bhcm\b	
+TPM1	hypertrophic cardiomyopathy|cardiomyopathy,? (familial )?hypertrophic|\bhcm\b	
+MYL3	hypertrophic cardiomyopathy|cardiomyopathy,? (familial )?hypertrophic|\bhcm\b	
+ACTC1	hypertrophic cardiomyopathy|cardiomyopathy,? (familial )?hypertrophic|\bhcm\b	
+PRKAG2	hypertrophic cardiomyopathy|cardiomyopathy,? (familial )?hypertrophic|\bhcm\b|wolff-parkinson|glycogen storage disease of (the )?heart|prkag2 cardiac	
+MYL2	hypertrophic cardiomyopathy|cardiomyopathy,? (familial )?hypertrophic|\bhcm\b	
+KCNQ1	long qt|\blqts?\b|romano-ward	jervell|\bjlns\b|short qt
+KCNH2	long qt|\blqts?\b|romano-ward	short qt
+SCN5A	long qt|\blqts?\b|brugada|dilated cardiomyopathy|cardiomyopathy,? dilated	
+CALM1	long qt|\blqts?\b|catecholaminergic|\bcpvt\b|calmodulinopathy	
+CALM2	long qt|\blqts?\b|catecholaminergic|\bcpvt\b|calmodulinopathy	
+CALM3	long qt|\blqts?\b|catecholaminergic|\bcpvt\b|calmodulinopathy	
+BTD	biotinidase	
+CYP27A1	cerebrotendinous|xanthomatosis|cholestanol	
+GLA	fabry|alpha-galactosidase	
+HFE	hemochromatosis|haemochromatosis	juvenile
+OTC	ornithine (carbamoyl|trans)|\botc deficiency|hyperammonemia due to ornithine	
+GAA	pompe|glycogen storage disease,? type (2|ii)\b|acid maltase|alpha-glucosidase deficiency	
+ABCD1	adrenoleukodystrophy|\bald\b|adrenomyeloneuropathy	
+ACVRL1	hemorrhagic telangiectasia|telangiectasia, hereditary hemorrhagic|\bhht\b|osler	
+ENG	hemorrhagic telangiectasia|telangiectasia, hereditary hemorrhagic|\bhht\b|osler	
+TTR	amyloid	hyperthyroxinemia|dystransthyretinemic
+RYR1	malignant hyperthermia|\bmhs\b	^(?!.*malignant hyperthermia).*(central core|minicore|multicore|\bmyopathy|nemaline|centronuclear|fetal akinesia|arthrogryposis|king.denborough)
+CACNA1S	malignant hyperthermia|\bmhs\b	^(?!.*malignant hyperthermia).*(periodic paralysis|\bmyopathy)
+HNF1A	maturity.onset diabetes|\bmody\b|monogenic diabetes	insulin-dependent|type 1 diabetes|hepatic adenoma
+RPE65	retin|leber|amaurosis	
+ATP7B	wilson	

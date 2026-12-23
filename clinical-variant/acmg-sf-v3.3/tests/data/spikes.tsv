@@ -1,0 +1,19 @@
+sample	variation_id	chrom	pos	ref	alt	genotype	purpose
+HG002_spiked	633101	chr13	32338266	CTT	C	0|1	BRCA2 frameshift, AD gene -> reportable; low AB flag
+HG002_spiked	5294	chr1	45331556	C	T	1|0	MUTYH, first allele
+HG002_spiked	5293	chr1	45332803	T	C	0|1	MUTYH, second allele in trans -> biallelic, phased
+HG002_spiked	9	chr6	26092913	G	A	1|1	HFE C282Y homozygote -> reportable
+HG002_spiked	47175	chr2	178589849	G	A	0|1	TTN nonsense -> reportable
+HG002_spiked	132137	chr2	178546041	G	A	1|0	TTN missense P/LP -> not reported (truncating only)
+HG002_spiked	195028	chrX	101403845	C	T	1	GLA hemizygous in a male -> reportable
+HG002_spiked	431489	chr2	21043906	GC	G	0|1	APOB frameshift: LoF in a gain-of-function gene -> review
+HG002_spiked	1030857	chr19	38442354	G	GC	0|1	RYR1 P/LP for myopathy only -> excluded
+HG002_spiked	2491048	chr19	11089571	T	A	1|0	LDLR P under a generic label only -> review
+SYNTH_XX	222141	chrX	101398011	C	T	0/1	GLA heterozygous female -> reportable
+SYNTH_XX	458635	chrX	153740711	G	A	0/1	ABCD1 single het female -> not reported
+SYNTH_XX	142604	chr1	45331529	G	A	0/1	MUTYH, unphased het
+SYNTH_XX	140877	chr1	45332445	C	T	0/1	MUTYH, second unphased het -> reportable, phase unknown
+SYNTH_XX	1902	chr3	15645224	A	C	0/1	BTD single het -> carrier, not reported
+SYNTH_XX	3702	chr19	11120436	C	T	0/1	LDLR missense -> reportable (FH)
+SYNTH_XX	488705	chr1	156114921	G	A	0/1	LMNA P/LP for non-cardiac disease -> excluded
+SYNTH_XX	12364	chr17	7673776	G	A	0/1	TP53 at 13% VAF -> reportable with CHIP flag

@@ -1,0 +1,79 @@
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-left {
+    content: "ACMG SF v3.3 screen \00B7  research use only";
+    font: 7.5pt "DejaVu Sans", sans-serif; color: #888;
+  }
+  @bottom-right {
+    content: "page " counter(page) " of " counter(pages);
+    font: 7.5pt "DejaVu Sans", sans-serif; color: #888;
+  }
+}
+
+:root {
+  --ink: #1d2430;
+  --muted: #5b6472;
+  --line: #d9dde3;
+  --accent: #1b6f8a;
+  --pos: #b4541a;
+  --pos-bg: #fdf3ec;
+  --neg-bg: #f1f5f4;
+  --rev: #8a6d00;
+  --rev-bg: #fbf6e3;
+}
+
+html { font-family: "DejaVu Sans", "Liberation Sans", sans-serif; font-size: 8.6pt; line-height: 1.4; color: var(--ink); }
+body { margin: 0; }
+a { color: var(--accent); text-decoration: none; }
+
+.top { display: flex; justify-content: space-between; align-items: flex-end;
+       border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 10px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 7.5pt; color: var(--muted); }
+h1 { font-size: 17pt; margin: 2px 0 0; font-weight: 700; }
+.ruo { font-size: 7.5pt; color: var(--pos); border: 1px solid var(--pos); padding: 3px 6px; border-radius: 3px; }
+
+h2 { font-size: 11pt; margin: 18px 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--line);
+     page-break-after: avoid; }
+p { margin: 4px 0; }
+.lead { color: var(--muted); }
+.small { font-size: 7.8pt; color: var(--muted); }
+.mono { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; }
+.sub { color: var(--muted); }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 3px 5px; }
+tr { page-break-inside: avoid; }
+thead { display: table-header-group; }
+
+table.meta { margin-bottom: 10px; }
+table.meta th { width: 17%; color: var(--muted); font-weight: normal; }
+table.meta td { width: 33%; }
+
+.result { padding: 9px 12px; border-radius: 4px; margin: 8px 0 4px; page-break-inside: avoid; }
+.result.positive { background: var(--pos-bg); border-left: 4px solid var(--pos); }
+.result.negative { background: var(--neg-bg); border-left: 4px solid var(--accent); }
+.result .big { font-size: 13pt; font-weight: 700; margin-bottom: 3px; }
+.result .note { margin-top: 6px; color: var(--rev); }
+
+table.findings thead th, table.plain thead th { border-bottom: 1.5px solid var(--ink); font-size: 8pt; }
+table.findings td, table.plain td { border-bottom: 1px solid var(--line); }
+table.findings tr.gnote td { color: var(--muted); font-style: italic; border-bottom: 1px solid var(--line); }
+td.gene, .gene { font-weight: 700; font-style: italic; }
+.stars { color: var(--accent); font-size: 7.8pt; }
+
+.card { border: 1px solid var(--line); border-radius: 4px; margin: 8px 0; page-break-inside: avoid; }
+.card-head { background: #f6f7f9; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+.card-head .mono { margin-left: 6px; }
+table.kv th { width: 20%; color: var(--muted); font-weight: normal; font-size: 8pt; }
+table.kv td { width: 30%; }
+.flags { margin: 0 8px 6px; padding: 4px 6px; background: var(--rev-bg); color: var(--rev); font-size: 8pt; border-radius: 3px; }
+
+table.genes td.g { font-size: 7.3pt; text-align: center; border: 1px solid #fff; background: #f3f4f6; font-style: italic; }
+.g.reportable { background: var(--pos) !important; color: #fff; font-weight: 700; }
+.g.review { background: #f2d66b !important; }
+.g.carrier { background: #c9d6e3 !important; }
+.legend .g { display: inline-block; padding: 0 5px; margin: 0 2px 0 10px; background: #f3f4f6; font-style: italic; }
+
+ol.method li, ul.limits li { margin-bottom: 3px; }
+ol.refs { font-size: 7.8pt; color: var(--muted); }

@@ -8,7 +8,7 @@ Each folder is a standalone project with its own README, test data and instructi
 
 | Project | What it does | Status |
 |---|---|---|
-| [clinical-variant](clinical-variant/) | Nextflow pipeline that screens a VCF for ACMG SF v3.3 secondary findings | in progress |
+| [clinical-variant/acmg-sf-v3.3](clinical-variant/acmg-sf-v3.3/) | Nextflow pipeline that screens a VCF for ACMG SF v3.3 secondary findings and writes a PDF report per sample | working, test profile in CI |
 | population-genomics | | planned |
 | association-study | | planned |
 

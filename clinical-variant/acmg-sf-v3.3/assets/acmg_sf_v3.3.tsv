@@ -1,0 +1,85 @@
+gene	category	disease	mim_disorder	inheritance	sf_version_added	report_rule	notes
+APC	cancer	Familial adenomatous polyposis	175100	AD	1.0	all_plp	
+RET	cancer	Familial medullary thyroid cancer / MEN2	155240;171400;162300	AD	1.0	all_plp	
+BRCA1	cancer	Hereditary breast and/or ovarian cancer	604370	AD	1.0	all_plp	
+BRCA2	cancer	Hereditary breast and/or ovarian cancer	612555	AD	1.0	all_plp	
+PALB2	cancer	Hereditary breast and/or ovarian cancer	114480	AD	3.0	all_plp	
+SDHD	cancer	Hereditary paraganglioma-pheochromocytoma syndrome	168000	AD	1.0	all_plp	
+SDHAF2	cancer	Hereditary paraganglioma-pheochromocytoma syndrome	601650	AD	1.0	all_plp	
+SDHC	cancer	Hereditary paraganglioma-pheochromocytoma syndrome	605373	AD	1.0	all_plp	
+SDHB	cancer	Hereditary paraganglioma-pheochromocytoma syndrome	115310	AD	1.0	all_plp	
+MAX	cancer	Hereditary paraganglioma-pheochromocytoma syndrome	171300	AD	3.0	all_plp	
+TMEM127	cancer	Hereditary paraganglioma-pheochromocytoma syndrome	171300	AD	3.0	all_plp	
+BMPR1A	cancer	Juvenile polyposis syndrome	174900	AD	2.0	all_plp	
+SMAD4	cancer	Juvenile polyposis syndrome / HHT	175050	AD	2.0	all_plp	
+TP53	cancer	Li-Fraumeni syndrome	151623	AD	1.0	all_plp	
+MLH1	cancer	Lynch syndrome	609310	AD	1.0	all_plp	
+MSH2	cancer	Lynch syndrome	120435	AD	1.0	all_plp	
+MSH6	cancer	Lynch syndrome	614350	AD	1.0	all_plp	
+PMS2	cancer	Lynch syndrome	614337	AD	1.0	all_plp	
+MEN1	cancer	Multiple endocrine neoplasia type 1	131100	AD	1.0	all_plp	
+MUTYH	cancer	MUTYH-associated polyposis	608456	AR	1.0	biallelic	
+NF2	cancer	NF2-related schwannomatosis	101000	AD	1.0	all_plp	
+STK11	cancer	Peutz-Jeghers syndrome	175200	AD	1.0	all_plp	
+PTEN	cancer	PTEN hamartoma tumor syndrome	158350	AD	1.0	all_plp	
+RB1	cancer	Retinoblastoma	180200	AD	1.0	all_plp	
+TSC1	cancer	Tuberous sclerosis complex	191100	AD	1.0	all_plp	
+TSC2	cancer	Tuberous sclerosis complex	613254	AD	1.0	all_plp	
+VHL	cancer	von Hippel-Lindau syndrome	193300	AD	1.0	all_plp	
+WT1	cancer	WT1-related Wilms tumor	194070	AD	1.0	all_plp	
+FBN1	cardiovascular	Aortopathies	154700	AD	1.0	all_plp	
+TGFBR1	cardiovascular	Aortopathies	609192	AD	1.0	all_plp	
+TGFBR2	cardiovascular	Aortopathies	610168	AD	1.0	all_plp	
+SMAD3	cardiovascular	Aortopathies	613795	AD	1.0	all_plp	
+ACTA2	cardiovascular	Aortopathies	611788	AD	1.0	all_plp	
+MYH11	cardiovascular	Aortopathies	132900	AD	1.0	all_plp	
+PKP2	cardiovascular	Arrhythmogenic right ventricular cardiomyopathy	609040	AD	1.0	all_plp	
+DSP	cardiovascular	Arrhythmogenic right ventricular cardiomyopathy	607450	AD	1.0	all_plp	also DCM
+DSC2	cardiovascular	Arrhythmogenic right ventricular cardiomyopathy	610476	AD	1.0	all_plp	
+TMEM43	cardiovascular	Arrhythmogenic right ventricular cardiomyopathy	604400	AD	1.0	all_plp	
+DSG2	cardiovascular	Arrhythmogenic right ventricular cardiomyopathy	610193	AD	1.0	all_plp	
+RYR2	cardiovascular	Catecholaminergic polymorphic ventricular tachycardia	604772	AD	1.0	all_plp	
+CASQ2	cardiovascular	Catecholaminergic polymorphic ventricular tachycardia	611938	AR	3.0	biallelic	
+TRDN	cardiovascular	Catecholaminergic polymorphic ventricular tachycardia	615441	AR	3.0	biallelic	also long QT
+TNNT2	cardiovascular	Dilated cardiomyopathy	601494	AD	1.0	all_plp	also HCM
+LMNA	cardiovascular	Dilated cardiomyopathy	115200	AD	1.0	lmna_cardiac	report P/LP with cardiac case evidence; skip missense never seen with cardiac disease; report novel pLOF at LP
+FLNC	cardiovascular	Dilated cardiomyopathy	617047	AD	3.0	all_plp	also HCM
+TTN	cardiovascular	Dilated cardiomyopathy	604145	AD	3.0	ttn_truncating	truncating variants only (TTNtv)
+BAG3	cardiovascular	Dilated cardiomyopathy	613881	AD	3.1	all_plp	
+DES	cardiovascular	Dilated cardiomyopathy	604765	AD	3.1	all_plp	
+RBM20	cardiovascular	Dilated cardiomyopathy	613172	AD	3.1	all_plp	
+TNNC1	cardiovascular	Dilated cardiomyopathy	611879	AD	3.1	all_plp	
+PLN	cardiovascular	Dilated cardiomyopathy	609909	AD	3.3	all_plp	also HCM and ARVC; Dutch founder p.(Arg14del)
+COL3A1	cardiovascular	Ehlers-Danlos syndrome, vascular type	130050	AD	1.0	all_plp	
+LDLR	cardiovascular	Familial hypercholesterolemia	143890	SD	1.0	all_plp	semidominant
+APOB	cardiovascular	Familial hypercholesterolemia	144010	AD	1.0	all_plp	
+PCSK9	cardiovascular	Familial hypercholesterolemia	603776	AD	1.0	all_plp	
+MYH7	cardiovascular	Hypertrophic cardiomyopathy	192600	AD	1.0	all_plp	also DCM
+MYBPC3	cardiovascular	Hypertrophic cardiomyopathy	115197	AD	1.0	all_plp	
+TNNI3	cardiovascular	Hypertrophic cardiomyopathy	613690	AD	1.0	all_plp	
+TPM1	cardiovascular	Hypertrophic cardiomyopathy	115196	AD	1.0	all_plp	
+MYL3	cardiovascular	Hypertrophic cardiomyopathy	608751	AD	1.0	all_plp	
+ACTC1	cardiovascular	Hypertrophic cardiomyopathy	612098	AD	1.0	all_plp	
+PRKAG2	cardiovascular	Hypertrophic cardiomyopathy	600858	AD	1.0	all_plp	
+MYL2	cardiovascular	Hypertrophic cardiomyopathy	608758	AD	1.0	all_plp	
+KCNQ1	cardiovascular	Long QT syndrome type 1	192500	AD	1.0	all_plp	
+KCNH2	cardiovascular	Long QT syndrome type 2	613688	AD	1.0	all_plp	
+SCN5A	cardiovascular	Long QT syndrome 3 / Brugada syndrome	603830;601144	AD	1.0	all_plp	also DCM
+CALM1	cardiovascular	Long QT syndrome types 14-16	616247	AD	3.2	all_plp	also CPVT
+CALM2	cardiovascular	Long QT syndrome types 14-16	616249	AD	3.2	all_plp	also CPVT
+CALM3	cardiovascular	Long QT syndrome types 14-16	618782	AD	3.2	all_plp	also CPVT
+BTD	metabolism	Biotinidase deficiency	253260	AR	3.0	biallelic	
+CYP27A1	metabolism	Cerebrotendinous xanthomatosis	213700	AR	3.3	biallelic	
+GLA	metabolism	Fabry disease	301500	XL	1.0	xl_all	report hemi, het and hom; also cardiovascular
+HFE	metabolism	Hereditary hemochromatosis	235200	AR	3.0	hfe_c282y_hom	p.C282Y homozygotes only; transcript NM_000410.3
+OTC	metabolism	Ornithine transcarbamylase deficiency	311250	XL	2.0	xl_all	report hemi, het and hom
+GAA	metabolism	Pompe disease	232300	AR	3.0	biallelic	
+ABCD1	metabolism	X-linked adrenoleukodystrophy	300100	XL	3.3	xl_no_single_het	report hemi, hom or two het; never a single het
+ACVRL1	other	Hereditary hemorrhagic telangiectasia	600376	AD	3.0	all_plp	
+ENG	other	Hereditary hemorrhagic telangiectasia	187300	AD	3.0	all_plp	
+TTR	other	Hereditary transthyretin amyloidosis	105210	AD	3.1	all_plp	
+RYR1	other	Malignant hyperthermia	145600	AD	1.0	all_plp	malignant hyperthermia only, not congenital myopathy
+CACNA1S	other	Malignant hyperthermia	601887	AD	1.0	all_plp	
+HNF1A	other	Maturity-onset diabetes of the young	600496	AD	3.0	all_plp	
+RPE65	other	RPE65-related retinopathy	204100;613794	AR	3.0	biallelic	
+ATP7B	other	Wilson disease	277900	AR	2.0	biallelic	

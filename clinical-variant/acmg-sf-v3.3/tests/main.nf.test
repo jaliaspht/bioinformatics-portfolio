@@ -1,0 +1,45 @@
+nextflow_pipeline {
+
+    name "End-to-end on the spiked HG002 and synthetic female samples"
+    script "../main.nf"
+
+    test("each sample gets the findings its spikes were chosen for") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            assert workflow.success
+
+            def rows = path("$outputDir/sf_summary.tsv").readLines()
+                .drop(1).collect { it.split('\t') }
+                .collectEntries { [(it[0]): it] }
+
+            // HG002 + spikes, male
+            def hg002 = rows['HG002_spiked']
+            assert hg002[3] == 'BRCA2,GLA,HFE,MUTYH,TTN'   // reportable
+            assert hg002[4] == 'APOB,LDLR'                 // review: LoF in a GoF gene, generic label
+            // synthetic female
+            def xx = rows['SYNTH_XX']
+            assert xx[3] == 'GLA,LDLR,MUTYH,TP53'
+            assert xx[5] == 'BTD'                          // single het in a recessive gene
+
+            // rule checks that don't show up in the summary line
+            def genes = path("$outputDir/samples/SYNTH_XX/SYNTH_XX.genes.tsv").readLines()
+            assert genes.any { it.startsWith('ABCD1\tNOT_REPORTED') }
+            def hg = path("$outputDir/samples/HG002_spiked/HG002_spiked.variants.tsv").readLines()
+            assert hg.any { it.contains('\tTTN\t') && it.contains('only truncating TTN variants') }
+            assert hg.any { it.contains('\tRYR1\t') && it.contains('disease other than the ACMG SF condition') }
+
+            // a PDF per sample, and it is a real PDF
+            ['HG002_spiked', 'SYNTH_XX'].each { s ->
+                def pdf = new File("$outputDir/samples/${s}/${s}.report.pdf")
+                assert pdf.exists() && pdf.length() > 10000
+                assert pdf.withInputStream { new String(it.readNBytes(4)) } == '%PDF'
+            }
+        }
+    }
+}

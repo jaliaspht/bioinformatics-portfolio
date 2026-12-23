@@ -1,0 +1,11 @@
+{
+  "ensembl_release": "116",
+  "mane_version": "v1.5",
+  "gnomad_version": "v4.1",
+  "padding": 5000,
+  "genes_subset": "ABCD1,APOB,BRCA2,BTD,GLA,HFE,LDLR,LMNA,MUTYH,RYR1,TP53,TTN",
+  "fasta_source": "https://storage.googleapis.com/gcp-public-data--broad-references/hg38/v0/Homo_sapiens_assembly38.fasta",
+  "clinvar_release": "2026-12-15",
+  "built": "2026-12-23",
+  "note": "test bundle cut from a full bundle with tests/make_test_bundle.sh"
+}

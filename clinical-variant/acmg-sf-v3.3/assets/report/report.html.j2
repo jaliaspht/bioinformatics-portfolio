@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Secondary findings report: {{ s.sample }}</title>
+<style>{{ css }}</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <div class="eyebrow">Secondary findings report</div>
+    <h1>ACMG SF v3.3 screen</h1>
+  </div>
+  <div class="ruo">Research use only. Not a clinical report.</div>
+</header>
+
+<table class="meta">
+  <tr>
+    <th>Sample</th><td>{{ s.sample }}</td>
+    <th>Sex used for analysis</th><td>{{ s.sex }}</td>
+  </tr>
+  <tr>
+    <th>Input</th><td class="mono">{{ m.input_vcf or "n/a" }}</td>
+    <th>Report date</th><td>{{ m.run_date or "n/a" }}</td>
+  </tr>
+  <tr>
+    <th>ClinVar release</th><td>{{ m.clinvar_release or "n/a" }}</td>
+    <th>Pipeline</th><td>{{ m.pipeline_version or "dev" }}</td>
+  </tr>
+</table>
+
+{% set n_rep = reportable|length %}
+<section class="result {{ 'positive' if n_rep else 'negative' }}">
+  {% if n_rep %}
+  <div class="big">{{ n_rep }} reportable secondary finding{{ 's' if n_rep != 1 }}</div>
+  <p>{{ n_rep }} of the 84 ACMG SF v3.3 genes met the reporting criteria in this sample:
+  {{ reportable|map(attribute='gene')|join(', ') }}. Details are below. Each finding should be
+  confirmed with an independent method and discussed with a genetics professional before any
+  clinical use.</p>
+  {% else %}
+  <div class="big">No reportable secondary findings</div>
+  <p>None of the 84 ACMG SF v3.3 genes met the reporting criteria. This does not rule out a
+  pathogenic variant in these genes: see Limitations for what this screen cannot detect.</p>
+  {% endif %}
+  {% if review %}
+  <p class="note"><strong>{{ review|length }} gene{{ 's' if review|length != 1 }} flagged for manual review</strong>
+  ({{ review|map(attribute='gene')|join(', ') }}). These are not reported findings yet; see section 2.</p>
+  {% endif %}
+</section>
+
+<h2>1. Reportable findings</h2>
+{% if reportable %}
+<table class="findings">
+  <thead><tr>
+    <th>Gene</th><th>Condition</th><th>Inh.</th><th>Variant</th><th>Zygosity</th><th>ClinVar</th>
+  </tr></thead>
+  <tbody>
+  {% for g in reportable %}
+    {% for v in g.vars %}
+    <tr>
+      {% if loop.first %}
+      <td rowspan="{{ g.vars|length }}" class="gene">{{ g.gene }}</td>
+      <td rowspan="{{ g.vars|length }}">{{ g.info.disease }}</td>
+      <td rowspan="{{ g.vars|length }}">{{ g.info.inheritance }}</td>
+      {% endif %}
+      <td><span class="mono">{{ v.hgvsc }}</span>{% if v.hgvsp %}<br><span class="mono sub">{{ v.hgvsp }}</span>{% endif %}</td>
+      <td>{{ v.zygosity }}</td>
+      <td>{{ v.clnsig_pretty }}<br><span class="stars">{{ v.stars_str }}</span></td>
+    </tr>
+    {% endfor %}
+    {% if g.note %}
+    <tr class="gnote"><td></td><td colspan="5">{{ g.note }}</td></tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table>
+
+{% for g in reportable %}{% for v in g.vars %}
+<div class="card">
+  <div class="card-head"><span class="gene">{{ g.gene }}</span> <span class="mono">{{ v.hgvsc }}</span>
+    {% if v.hgvsp %}<span class="mono sub">{{ v.hgvsp }}</span>{% endif %}</div>
+  <table class="kv">
+    <tr><th>Genomic (GRCh38)</th><td class="mono">{{ v.chrom }}:{{ v.pos }} {{ v.ref|trunc }}&gt;{{ v.alt|trunc }}</td>
+        <th>Transcript</th><td class="mono">{{ v.transcript }}</td></tr>
+    <tr><th>Consequence</th><td>{{ v.consequence|replace('_', ' ')|replace('&', ', ') }}{% if v.exon %} (exon {{ v.exon }}){% endif %}</td>
+        <th>Genotype</th><td>{{ v.genotype }} &middot; {{ v.zygosity }}{% if v.phased == 'yes' %} &middot; phased{% endif %}</td></tr>
+    <tr><th>ClinVar</th><td>VariationID <a href="https://www.ncbi.nlm.nih.gov/clinvar/variation/{{ v.variation_id }}/">{{ v.variation_id }}</a>, {{ v.clnsig_pretty }}, {{ v.stars_str }}</td>
+        <th>Submissions for the SF condition</th><td>{{ v.n_plp_sf_submissions }} P/LP</td></tr>
+    <tr><th>Condition named by submitters</th><td colspan="3">{{ v.sf_conditions }}</td></tr>
+    <tr><th>gnomAD v4.1</th><td colspan="3">{{ v.gnomad_str }}</td></tr>
+    <tr><th>Call quality</th><td colspan="3">{{ v.qc_str }}</td></tr>
+  </table>
+  {% if v.flags %}<div class="flags">{{ v.flags }}</div>{% endif %}
+</div>
+{% endfor %}{% endfor %}
+{% else %}
+<p>None.</p>
+{% endif %}
+
+<h2>2. Needs manual review</h2>
+<p class="lead">These variants have pathogenic evidence in ClinVar but failed one of the automatic checks in
+a way a person should look at. They are not part of the result above.</p>
+{% if review_vars %}
+<table class="plain">
+  <thead><tr><th>Gene</th><th>Variant</th><th>Zygosity</th><th>ClinVar</th><th>Why it needs review</th></tr></thead>
+  <tbody>
+  {% for v in review_vars %}
+  <tr><td class="gene">{{ v.gene }}</td>
+      <td><span class="mono">{{ v.hgvsc or (v.chrom ~ ':' ~ v.pos) }}</span>{% if v.hgvsp %}<br><span class="mono sub">{{ v.hgvsp }}</span>{% endif %}</td>
+      <td>{{ v.zygosity }}</td>
+      <td>{% if v.variation_id %}<a href="https://www.ncbi.nlm.nih.gov/clinvar/variation/{{ v.variation_id }}/">{{ v.variation_id }}</a> {{ v.stars_str }}{% else %}not in ClinVar{% endif %}</td>
+      <td>{{ v.reason }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p>None.</p>{% endif %}
+
+<h2>3. Found but not reported</h2>
+<p class="lead">Variants that were detected and looked at, but do not meet the ACMG SF reporting rules.
+Listed so the decision is visible, not hidden.</p>
+{% if not_reported_vars %}
+<table class="plain">
+  <thead><tr><th>Gene</th><th>Variant</th><th>Zygosity</th><th>Reason</th></tr></thead>
+  <tbody>
+  {% for v in not_reported_vars %}
+  <tr><td class="gene">{{ v.gene }}</td>
+      <td><span class="mono">{{ v.hgvsc or (v.chrom ~ ':' ~ v.pos) }}</span></td>
+      <td>{{ v.zygosity }}</td><td>{{ v.reason_full }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p>None.</p>{% endif %}
+<p class="small">In addition, {{ excluded_count }} variant{{ 's' if excluded_count != 1 }} with some pathogenic
+evidence in ClinVar were excluded automatically ({{ excluded_summary }}). They are listed in
+<span class="mono">{{ s.sample }}.variants.tsv</span>.</p>
+
+<h2>4. Genes screened</h2>
+<table class="genes">
+  {% for row in gene_grid %}
+  <tr>{% for g in row %}
+    <td class="g {{ g.cls }}">{{ g.gene }}</td>
+  {% endfor %}</tr>
+  {% endfor %}
+</table>
+<p class="small legend"><span class="g reportable">gene</span> reportable
+<span class="g review">gene</span> review
+<span class="g carrier">gene</span> carrier / not reported
+<span class="g">gene</span> nothing to report</p>
+
+<h2>5. How this was done</h2>
+<ol class="method">
+  <li>The VCF was cut to the 84 ACMG SF v3.3 genes (Ensembl {{ m.ensembl_release or "116" }} gene spans, &plusmn;{{ m.padding or 5000 }} bp),
+      multi-allelic sites were split and indels left-aligned against GRCh38 (bcftools {{ m.bcftools_version or "" }}).</li>
+  <li>Variants were annotated with Ensembl VEP {{ m.vep_version or "116" }}. The reported transcript is MANE Select
+      (MANE {{ m.mane_version or "v1.5" }}); RefSeq IDs come from the MANE summary file.</li>
+  <li>Each variant was matched to ClinVar ({{ m.clinvar_release or "" }}). A variant counts only if the ClinVar
+      aggregate is pathogenic or likely pathogenic with at least {{ s.params.min_stars }} star{{ 's' if s.params.min_stars != 1 }},
+      <strong>and</strong> the submissions that drive that classification call it P/LP for the specific disease
+      ACMG lists for that gene. This second check uses ClinVar's submission-level file, because the VCF alone
+      cannot tell which disease a classification was made for.</li>
+  <li>Gene-specific rules from the ACMG table were applied: two alleles for recessive genes, sex-aware rules for
+      GLA, OTC and ABCD1, truncating variants only for TTN, and only p.Cys282Tyr homozygotes for HFE. Loss-of-function
+      variants in genes where the SF disease is gain-of-function (APOB, PCSK9, RET, RYR1, CACNA1S) go to review.</li>
+  <li>Population frequencies are from gnomAD v4.1 (exomes and genomes, highest value used). Call-quality
+      metrics are shown as flags and never change a result.</li>
+</ol>
+
+<h2>6. Limitations</h2>
+<ul class="limits">
+  <li>Only small variants (SNVs and short indels) in the input VCF are assessed. Copy-number changes, structural
+      variants and repeat expansions are not.</li>
+  <li>Results are only as good as the input calls. Regions the sequencing did not cover look the same as regions
+      with no variant. PMS2 exons 11&ndash;15 overlap the PMS2CL pseudogene and short-read calls there are unreliable.</li>
+  <li>This screen does not classify variants. It relies on ClinVar, which changes every week. Variants absent from
+      ClinVar are only surfaced if they are rare predicted loss-of-function changes, and then only for review.</li>
+  <li>Compound heterozygosity is called "phase unknown" unless the VCF carries phasing for both alleles.</li>
+  <li>Population frequencies for many groups, including Southeast Asian populations, are poorly represented in gnomAD.</li>
+</ul>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>Lee K, et al. ACMG SF v3.3 list for reporting of secondary findings in clinical exome and genome sequencing.
+      <em>Genet Med</em>. 2025;27(8):101454. doi:10.1016/j.gim.2025.101454</li>
+  <li>Landrum MJ, et al. ClinVar: improvements to accessing data. <em>Nucleic Acids Res</em>. 2020;48(D1):D835-D844.</li>
+  <li>McLaren W, et al. The Ensembl Variant Effect Predictor. <em>Genome Biol</em>. 2016;17:122.</li>
+  <li>Morales J, et al. A joint NCBI and EMBL-EBI transcript set for clinical genomics and research. <em>Nature</em>. 2022;604:310-315.</li>
+  <li>Chen S, et al. A genomic mutational constraint map using variation in 76,156 human genomes. <em>Nature</em>. 2024;625:92-100.</li>
+</ol>
+
+</body>
+</html>

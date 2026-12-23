@@ -1,0 +1,16 @@
+# Everything the Python steps need: parsing (pysam), the PDF (jinja2 + weasyprint + fonts),
+# plus htslib/bcftools for bgzip, tabix and the gnomAD range queries.
+name: acmg-sf-tools
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - pysam=0.24.1
+  - bcftools=1.25
+  - samtools=1.25
+  - htslib=1.25
+  - jinja2=3.1
+  - weasyprint=70.0
+  - fonts-conda-ecosystem
+  - curl
