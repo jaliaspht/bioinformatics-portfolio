@@ -6,7 +6,16 @@ I built it to answer a question that simple "ClinVar P/LP in an SF gene" filters
 
 ## Quick start
 
-You need Nextflow 24.10 or newer and either Docker or conda.
+You need Java 17+, Nextflow 24.10 or newer, and either Docker or conda.
+
+The pipeline lives in a subfolder of my portfolio repo, so `nextflow run jaliaspht/bioinformatics-portfolio` won't find it. Clone the repo and run from this folder:
+
+```bash
+git clone https://github.com/jaliaspht/bioinformatics-portfolio.git
+cd bioinformatics-portfolio/clinical-variant/acmg-sf-v3.3
+```
+
+Then try the test profile. It needs no downloads beyond the container images:
 
 ```bash
 # two test samples against a 12-gene reference bundle kept in the repo (~2 min)
@@ -15,7 +24,7 @@ nextflow run main.nf -profile test,docker
 
 Results land in `results_test/`. Open `results_test/samples/HG002_spiked/HG002_spiked.report.pdf`.
 
-For real samples, build the full reference bundle once (about 150 MB; most of the time goes on the remote gnomAD queries), then run:
+For real samples, build the full reference bundle once per ClinVar release. It downloads ClinVar (the submission file alone is about 400 MB) and the Ensembl GTF, and queries gnomAD remotely for the SF regions; the finished bundle is about 150 MB. Then point `--refs` at it:
 
 ```bash
 nextflow run main.nf --build_references --outdir bundle -profile docker
