@@ -1,0 +1,49 @@
+# Nextflow
+work/
+.nextflow/
+.nextflow.log*
+.nf-test/
+.nf-test.log
+results/
+null/
+
+# Genomic data (test data is whitelisted per project)
+*.vcf
+*.vcf.gz
+*.vcf.gz.tbi
+*.vcf.gz.csi
+*.bcf
+*.bam
+*.bai
+*.cram
+*.crai
+*.fa
+*.fasta
+*.fa.gz
+*.fai
+*.mt/
+*.ht/
+!**/tests/data/**
+!**/assets/test/**
+
+# Reference caches
+vep_cache/
+references/
+
+# Python / R / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.Rhistory
+.RData
+.Rproj.user/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*:Zone.Identifier
+
+# Secrets
+.env
+*.pem
