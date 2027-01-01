@@ -40,6 +40,11 @@ browser, so save these two next to the 1000 Genomes data in `~/popgen_data/wbbc/
 
 The notebook runs without it and skips the two sections that need it.
 
+One gotcha that file is worth knowing about: it declares no INFO fields in its header. bcftools
+then treats `AF` and `North_AN` as strings, and `bcftools query -f '%INFO/AF'` returns nothing
+at all, with no error and no non-zero exit. The notebook writes a typed header and re-applies
+it with `bcftools annotate -h` before reading anything.
+
 ## What the notebook does
 
 | Step | Tool | Why |
@@ -87,6 +92,33 @@ Two checks before it gets pointed at WBBC:
   what WBBC South against Lingnan looks like.
 - The notebook runs it against PLINK2's `--fst method=hudson` on the same 1000 Genomes data,
   one from frequencies and one from genotypes. They agree to 1.1e-8.
+
+## What came out
+
+Three results worth pulling out of the notebook.
+
+**The chr20 FST reproduces the published genome-wide numbers.** All five WBBC region pairs
+that Cong et al. report land within two jackknife standard errors of the values here, three of
+them within one: North-South 0.00161 against 0.00150 published, Central-South 0.00085 against
+0.00083. One chromosome, a different variant set, and a separate implementation agreeing with
+a published result is the strongest check in the notebook.
+
+**CHB and CHS are good proxies for three of the four regions, and poor for the fourth.**
+
+| WBBC region | Closest 1000 Genomes population | FST |
+|---|---|---|
+| North (n=224) | CHB | 0.00024 |
+| Central (n=50) | CHB | 0.00024 |
+| South (n=4,035) | CHS | 0.00018 |
+| Lingnan (n=63) | CHS | 0.00102 |
+
+Lingnan Han, which is Guangdong, Guangxi and Hainan, sits four to six times further from its
+best match than the other three regions do from theirs. That is the gap in the reference data.
+
+**The coverage gap is in rare variants, not common ones.** Of WBBC chr20 sites above 5%
+frequency, 99.2% are already in the 1000 Genomes call set. Below 0.1%, 89% are not — though
+most of that is arithmetic rather than biology, since 504 East Asian samples cannot observe
+a variant that appears in half a chromosome out of a thousand.
 
 ## Output
 
