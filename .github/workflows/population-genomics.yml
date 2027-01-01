@@ -1,0 +1,31 @@
+name: population-genomics
+
+on:
+  push:
+    branches: [main]
+    paths: ['population-genomics/**', '.github/workflows/population-genomics.yml']
+  pull_request:
+    paths: ['population-genomics/**', '.github/workflows/population-genomics.yml']
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: population-genomics
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pytest numpy nbformat
+      - name: FST estimator against simulated populations
+        run: pytest -q tests
+
+      - name: Notebook parses, runs clean, and ships its outputs
+        run: python tests/check_notebook.py chr20-1kg-wbbc.ipynb
+
+      - name: download_data.sh is valid bash
+        run: bash -n download_data.sh
