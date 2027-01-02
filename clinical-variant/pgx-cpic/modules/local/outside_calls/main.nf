@@ -8,7 +8,8 @@ process OUTSIDE_CALLS {
     publishDir path: { "${params.outdir}/samples/${meta.id}" }, mode: 'copy', pattern: '*.outside*'
 
     input:
-    tuple val(meta), path(cyp2d6), path(hla), path(extra)
+    // staged in a subfolder: inputs are symlinks, so an output with the same name would overwrite the user's file
+    tuple val(meta), path(cyp2d6), path(hla), path(extra, stageAs: 'input/*')
 
     output:
     tuple val(meta), path("${meta.id}.outside_calls.tsv"), emit: calls
@@ -18,7 +19,7 @@ process OUTSIDE_CALLS {
     script:
     def cyp_arg   = cyp2d6.name != 'NO_CYP2D6' ? "--cyp2d6 ${cyp2d6}" : ''
     def hla_arg   = hla.name    != 'NO_HLA'    ? "--t1k ${hla}"       : ''
-    def extra_arg = extra.name  != 'NO_EXTRA'  ? "--extra ${extra}"   : ''
+    def extra_arg = !extra.name.endsWith('NO_EXTRA') ? "--extra ${extra}"   : ''
     """
     make_outside_calls.py \\
         --sample ${meta.id} \\

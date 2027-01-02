@@ -7,7 +7,8 @@ process PREP_VCF {
     label 'bcftools'
 
     input:
-    tuple val(meta), path(vcf), path(index)
+    // staged in a subfolder: inputs are symlinks, so an output with the same name would overwrite the user's file
+    tuple val(meta), path(vcf, stageAs: 'input/*'), path(index, stageAs: 'input/*')
     path regions
     tuple path(fasta), path(fai), path(gzi)
 
@@ -18,7 +19,7 @@ process PREP_VCF {
 
     script:
     def vcf_sample  = meta.vcf_sample ?: meta.id
-    def region_flag = index.name != 'NO_INDEX' ? '-R' : '-T'
+    def region_flag = !index.name.endsWith('NO_INDEX') ? '-R' : '-T'
     def mask = "FMT/DP < ${params.min_dp} | FMT/GQ < ${params.min_gq}"
     """
     # the regions BED is chr-style; if this VCF uses bare contig names, match it
