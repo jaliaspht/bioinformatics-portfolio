@@ -6,7 +6,8 @@ process PREP_SAMPLE_VCF {
     label 'bcftools'
 
     input:
-    tuple val(meta), path(vcf), path(index)
+    // staged in a subfolder: inputs are symlinks, so an output with the same name would overwrite the user's file
+    tuple val(meta), path(vcf, stageAs: 'input/*'), path(index, stageAs: 'input/*')
     path regions
     tuple path(fasta), path(fai), path(gzi)
     path chr_map
@@ -19,7 +20,7 @@ process PREP_SAMPLE_VCF {
     script:
     def vcf_sample = meta.vcf_sample ?: meta.id
     // with an index we can jump straight to the regions; without one, stream the file
-    def region_flag = index.name != 'NO_INDEX' ? '-R' : '-T'
+    def region_flag = !index.name.endsWith('NO_INDEX') ? '-R' : '-T'
     """
     # regions BED is chr-style; if the VCF uses bare names, make an un-prefixed copy
     if bcftools view -h ${vcf} | grep -q '^##contig=<ID=chr'; then
